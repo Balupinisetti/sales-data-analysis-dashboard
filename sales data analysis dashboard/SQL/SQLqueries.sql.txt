@@ -1,0 +1,138 @@
+-- ==========================================
+-- SALES DATA ANALYSIS PROJECT
+-- MySQL Queries
+-- ==========================================
+
+-- Create Database
+CREATE DATABASE sales_analysis;
+
+-- Use Database
+USE sales_analysis;
+
+-- Create Sales Table
+CREATE TABLE sales (
+row_id INT,
+order_id VARCHAR(50),
+order_date VARCHAR(20),
+ship_date VARCHAR(20),
+ship_mode VARCHAR(50),
+customer_id VARCHAR(50),
+customer_name VARCHAR(100),
+segment VARCHAR(50),
+country VARCHAR(100),
+city VARCHAR(100),
+state VARCHAR(100),
+postal_code VARCHAR(20),
+region VARCHAR(50),
+product_id VARCHAR(50),
+category VARCHAR(50),
+sub_category VARCHAR(50),
+product_name VARCHAR(255),
+sales DECIMAL(10,2),
+quantity INT,
+discount DECIMAL(5,2),
+profit DECIMAL(10,2)
+);
+
+-- Check Total Records
+SELECT COUNT(*) AS total_rows
+FROM sales;
+
+-- Total Sales
+SELECT ROUND(SUM(sales), 2) AS total_sales
+FROM sales;
+
+-- Sales by Region
+SELECT
+region,
+ROUND(SUM(sales), 2) AS total_sales
+FROM sales
+GROUP BY region
+ORDER BY total_sales DESC;
+
+-- Profit by Category
+SELECT
+category,
+ROUND(SUM(profit), 2) AS total_profit
+FROM sales
+GROUP BY category
+ORDER BY total_profit DESC;
+
+-- Sales by Category
+SELECT
+category,
+ROUND(SUM(sales), 2) AS total_sales
+FROM sales
+GROUP BY category
+ORDER BY total_sales DESC;
+
+-- Top 10 Products by Sales
+SELECT
+product_name,
+ROUND(SUM(sales), 2) AS total_sales
+FROM sales
+GROUP BY product_name
+ORDER BY total_sales DESC
+LIMIT 10;
+
+-- Top 10 States by Profit
+SELECT
+state,
+ROUND(SUM(profit), 2) AS total_profit
+FROM sales
+GROUP BY state
+ORDER BY total_profit DESC
+LIMIT 10;
+
+-- Top 10 Customers by Sales
+SELECT
+customer_name,
+ROUND(SUM(sales), 2) AS total_sales
+FROM sales
+GROUP BY customer_name
+ORDER BY total_sales DESC
+LIMIT 10;
+
+-- Sales by Segment
+SELECT
+segment,
+ROUND(SUM(sales), 2) AS total_sales
+FROM sales
+GROUP BY segment
+ORDER BY total_sales DESC;
+
+-- Profit by Region
+SELECT
+region,
+ROUND(SUM(profit), 2) AS total_profit
+FROM sales
+GROUP BY region
+ORDER BY total_profit DESC;
+
+-- Average Sales per Order
+SELECT
+ROUND(AVG(sales), 2) AS avg_sales
+FROM sales;
+
+-- Total Quantity Sold
+SELECT
+SUM(quantity) AS total_quantity
+FROM sales;
+
+-- Most Sold Products
+SELECT
+product_name,
+SUM(quantity) AS total_quantity
+FROM sales
+GROUP BY product_name
+ORDER BY total_quantity DESC
+LIMIT 10;
+
+-- Highest Discounted Products
+SELECT
+product_name,
+MAX(discount) AS max_discount
+FROM sales
+GROUP BY product_name
+ORDER BY max_discount DESC
+LIMIT 10;
